@@ -1,0 +1,12 @@
+{
+  "schema_version": "extraction_v1",
+  "events": [
+    {
+      "title": "string",
+      "start_date": "YYYY-MM-DD",
+      "start_time": "HH:MM or null",
+      "all_day": false,
+      "timezone": "IANA"
+    }
+  ]
+}
