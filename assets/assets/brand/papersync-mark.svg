@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="arrow" x1="28" y1="168" x2="168" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A4B997"/>
+      <stop offset="0.55" stop-color="#C9B8B0"/>
+      <stop offset="1" stop-color="#F4B8C2"/>
+    </linearGradient>
+  </defs>
+  <!-- Sage-to-blush sync arrow, behind the calendar and the sheet. -->
+  <path d="M34 128Q78 228 156 168" stroke="url(#arrow)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M156 168l22 18-28 4z" fill="#F4B8C2"/>
+  <!-- Lavender calendar. -->
+  <rect x="62" y="36" width="132" height="118" rx="22" fill="#C5C9EE"/>
+  <rect x="85" y="24" width="14" height="24" rx="7" fill="#C5C9EE"/>
+  <circle cx="92" cy="34" r="5.5" fill="#FFF8F5"/>
+  <rect x="157" y="24" width="14" height="24" rx="7" fill="#C5C9EE"/>
+  <circle cx="164" cy="34" r="5.5" fill="#FFF8F5"/>
+  <path d="M80 66h96" stroke="#FFF8F5" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+  <rect x="80" y="78" width="36" height="32" rx="7" fill="#A4B997"/>
+  <rect x="124" y="78" width="36" height="32" rx="7" fill="#F6BCC4"/>
+  <rect x="124" y="118" width="26" height="24" rx="6" fill="#D7DAF4"/>
+  <!-- Paper sheet with a folded corner. -->
+  <rect x="156" y="102" width="80" height="116" rx="14" fill="#F4F3FB"/>
+  <path d="M214 102h22v22h-22z" fill="#FFF8F5"/>
+  <path d="M214 102v22h22z" fill="#E4E3F2"/>
+</svg>
