@@ -1,0 +1,37 @@
+name: Assemble compiled site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble parts and decode binaries
+        run: |
+          set -e
+          if [ -d _parts ]; then
+            for d in _parts/*/; do
+              name=$(basename "$d")
+              cat "$d"/part_* > "$name"
+            done
+          fi
+          if [ -d _b64 ]; then
+            find _b64 -name '*.b64' | while read -r f; do
+              out="${f#_b64/}"; out="${out%.b64}"
+              mkdir -p "$(dirname "$out")"
+              base64 -d "$f" > "$out"
+            done
+          fi
+          rm -rf _parts _b64
+      - name: Commit assembled files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Assemble compiled site [skip ci]'
+          git push
